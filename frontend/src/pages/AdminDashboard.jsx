@@ -41,7 +41,7 @@ function VerificationQueue({ techs, onReview }) {
 const Table = ({ head, children }) => (
   <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
     <table className="min-w-full text-left text-sm">
-      <thead className="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase text-slate-500 dark:text-slate-400"><tr>{head.map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
+      <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400"><tr>{head.map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
       <tbody className="divide-y divide-slate-100 dark:divide-slate-800">{children}</tbody>
     </table>
   </div>

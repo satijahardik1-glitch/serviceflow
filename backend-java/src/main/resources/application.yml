@@ -1,0 +1,59 @@
+server:
+  port: ${PORT:8000}
+  forward-headers-strategy: native        # honour X-Forwarded-* from your reverse proxy (client IP, https)
+  compression:
+    enabled: true
+  error:
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  application:
+    name: serviceflow
+  datasource:
+    # Dev default: file-based H2 (no install needed). Production: jdbc:postgresql://host:5432/serviceflow
+    url: ${DATABASE_URL:jdbc:h2:file:./data/serviceflow;MODE=PostgreSQL}
+    username: ${DATABASE_USERNAME:sa}
+    password: ${DATABASE_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none                      # schema is owned by Flyway migrations
+    properties:
+      hibernate.timezone.default_storage: NORMALIZE_UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true             # lets the app adopt a database already created by the Python/Alembic backend
+    baseline-version: 1
+  jackson:
+    property-naming-strategy: SNAKE_CASE  # keeps the JSON API identical to the original (frontend unchanged)
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+  web:
+    resources:
+      add-mappings: false                 # static files are served by WebConfig (SPA aware)
+
+app:
+  environment: ${ENVIRONMENT:development}         # development | production
+  secret-key: ${SECRET_KEY:change-me-in-production}
+  encryption-key: ${ENCRYPTION_KEY:}
+  access-token-expire-minutes: ${ACCESS_TOKEN_EXPIRE_MINUTES:480}
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:8000}
+  rate-limit-enabled: ${RATE_LIMIT_ENABLED:true}
+  seed-demo-data: ${SEED_DEMO_DATA:true}          # ignored when ENVIRONMENT=production
+  frontend-dist: ${FRONTEND_DIST:C:/Users/Hardik/OneDrive/Desktop/serviceflow (9)/frontend/dist}
+  admin-email: ${ADMIN_EMAIL:}                    # optional: creates this admin on startup if missing
+  admin-password: ${ADMIN_PASSWORD:}
+  admin-name: ${ADMIN_NAME:Platform Admin}
+
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}
+    com.serviceflow.config: DEBUG
+    org.springframework.web.servlet.resource: TRACE
+    org.springframework.web.servlet.DispatcherServlet: TRACE
+    org.springframework.web.servlet.handler: TRACE

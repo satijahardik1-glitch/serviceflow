@@ -117,7 +117,7 @@ export default function RulesManager() {
                 <div className="flex items-center gap-2"><b>{r.symptom}</b>{r.is_default && <span className="rounded-full bg-slate-200 dark:bg-slate-700 px-2 py-0.5 text-xs">fallback</span>}{r.priority > 0 && <span className="text-xs text-slate-500 dark:text-slate-400">priority {r.priority}</span>}</div>
                 <div>{r.diagnosis}</div>
                 <div className="text-slate-500 dark:text-slate-400">{money(r.min_price)} – {money(r.max_price)} · {fmtMinutes(r.estimated_minutes)}</div>
-                {r.keywords && <div className="text-xs text-slate-400 dark:text-slate-500">{r.keywords.split(",").join(" · ")}</div>}
+                {r.keywords && <div className="text-xs text-slate-400">{r.keywords.split(",").join(" · ")}</div>}
               </div>
               <div className="flex gap-2">
                 <button className={btnSecondary + btnSm} onClick={() => setForm({ ...r })}>Edit</button>

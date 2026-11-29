@@ -37,7 +37,7 @@ export default function BookingCard({ booking: b, role, onChanged }) {
         <StatusBadge status={b.status} />
       </div>
       <p className="mt-3 text-sm">{b.problem_description}</p>
-      <div className="mt-3 grid gap-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 p-3 text-sm sm:grid-cols-3">
+      <div className="mt-3 grid gap-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 p-3 text-sm sm:grid-cols-3">
         <div><span className="block text-xs text-slate-500 dark:text-slate-400">Likely diagnosis</span>{b.diagnosis}</div>
         <div><span className="block text-xs text-slate-500 dark:text-slate-400">Estimated price</span>{money(b.estimated_min_price)} – {money(b.estimated_max_price)}</div>
         <div><span className="block text-xs text-slate-500 dark:text-slate-400">Estimated time</span>{fmtMinutes(b.estimated_minutes)}</div>
@@ -45,7 +45,7 @@ export default function BookingCard({ booking: b, role, onChanged }) {
       <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">📍 {b.address}, {b.city}{role === "technician" && b.customer_phone ? ` · 📞 ${b.customer_phone}` : ""}</p>
 
       {b.review && (
-        <div className="mt-3 rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-3 text-sm">
+        <div className="mt-3 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 p-3 text-sm">
           <Stars value={b.review.rating} />
           {b.review.comment && <p className="mt-1 text-slate-700 dark:text-slate-200">“{b.review.comment}”</p>}
         </div>
@@ -66,7 +66,7 @@ export default function BookingCard({ booking: b, role, onChanged }) {
               <span className="text-sm font-medium">Rating</span>
               {[1, 2, 3, 4, 5].map((n) => (
                 <button type="button" key={n} onClick={() => setReview((r) => ({ ...r, rating: n }))}
-                  className={`text-2xl ${n <= review.rating ? "text-amber-400" : "text-slate-300 dark:text-slate-600"}`} aria-label={`${n} stars`}>★</button>
+                  className={`text-2xl ${n <= review.rating ? "text-amber-400" : "text-slate-300 dark:text-slate-500"}`} aria-label={`${n} stars`}>★</button>
               ))}
             </div>
             <textarea rows={2} className={inputCls} placeholder="Share your experience (optional)" value={review.comment}

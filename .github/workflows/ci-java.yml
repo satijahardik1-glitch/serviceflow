@@ -1,0 +1,23 @@
+name: CI (Java backend)
+on:
+  push: { branches: [main], paths: ["backend-java/**", "frontend/**", "Dockerfile.java"] }
+  pull_request:
+    paths: ["backend-java/**", "frontend/**", "Dockerfile.java"]
+
+jobs:
+  backend-java:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend-java } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21", cache: maven }
+      - name: Build and test (unit + Spring integration tests on in-memory H2)
+        run: mvn -B verify
+
+  docker:
+    needs: backend-java
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f Dockerfile.java -t serviceflow-java .

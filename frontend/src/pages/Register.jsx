@@ -52,7 +52,7 @@ export default function Register() {
         <div className="mb-5 grid grid-cols-2 gap-2 rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
           {[["customer", "I need a technician"], ["technician", "I'm a technician"]].map(([r, label]) => (
             <button key={r} type="button" onClick={() => setForm({ ...form, role: r })}
-              className={`rounded-md py-2 text-sm font-semibold ${form.role === r ? "bg-white dark:bg-slate-700 shadow text-indigo-700 dark:text-white" : "text-slate-600 dark:text-slate-300"}`}>{label}</button>
+              className={`rounded-md py-2 text-sm font-semibold ${form.role === r ? "bg-white dark:bg-slate-900 shadow text-indigo-700 dark:text-indigo-300" : "text-slate-600 dark:text-slate-300"}`}>{label}</button>
           ))}
         </div>
         <form onSubmit={submit} className="space-y-4">
@@ -72,7 +72,7 @@ export default function Register() {
                 <div className="flex flex-wrap gap-2">
                   {categories.map((c) => (
                     <button type="button" key={c.id} onClick={() => toggleCat(c.id)}
-                      className={`rounded-full border px-3 py-1 text-sm ${form.category_ids.includes(c.id) ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300" : "border-slate-300 dark:border-slate-600"}`}>
+                      className={`rounded-full border px-3 py-1 text-sm ${form.category_ids.includes(c.id) ? "border-indigo-600 dark:border-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300" : "border-slate-300 dark:border-slate-600"}`}>
                       {c.icon} {c.name}
                     </button>
                   ))}
@@ -83,7 +83,7 @@ export default function Register() {
                 <Field label="Years of experience"><input type="number" min="0" max="60" className={inputCls} value={form.experience_years} onChange={set("experience_years")} /></Field>
               </div>
               <Field label="Short bio"><textarea rows={3} className={inputCls} value={form.bio} onChange={set("bio")} /></Field>
-              <p className="rounded-lg bg-amber-50 dark:bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-300">After signing up, submit your ID details from your dashboard. You'll appear in search results once an admin verifies you.</p>
+              <p className="rounded-lg bg-amber-50 dark:bg-amber-950/40 p-3 text-xs text-amber-800 dark:text-amber-200">After signing up, submit your ID details from your dashboard. You'll appear in search results once an admin verifies you.</p>
             </>
           )}
           <button disabled={busy} className={`${btnPrimary} w-full`}>{busy ? "Creating account…" : "Sign up"}</button>

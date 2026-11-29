@@ -6,3 +6,20 @@ __pycache__/
 .venv/
 *.db
 .pytest_cache/
+
+# Java / Maven
+target/
+*.class
+.mvn/
+*.jar
+*.war
+*.ear
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+

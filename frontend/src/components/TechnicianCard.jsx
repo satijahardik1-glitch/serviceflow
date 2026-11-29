@@ -6,10 +6,10 @@ export default function TechnicianCard({ tech, onSelect, onRemove }) {
     <div className="flex flex-col gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm sm:flex-row sm:items-start sm:justify-between">
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <Link to={`/technicians/${tech.id}`} className="text-lg font-bold hover:text-indigo-600">{tech.name}</Link>
+          <Link to={`/technicians/${tech.id}`} className="text-lg font-bold hover:text-indigo-600 dark:hover:text-indigo-400">{tech.name}</Link>
           {tech.verification_status === "verified" && <VerifiedBadge />}
           {!tech.is_available && <span className="rounded-full bg-slate-200 dark:bg-slate-700 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Unavailable</span>}
-          {tech.score !== undefined && <span className="rounded-full bg-indigo-100 dark:bg-indigo-500/20 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300">Match {tech.score}/100</span>}
+          {tech.score !== undefined && <span className="rounded-full bg-indigo-100 dark:bg-indigo-900/50 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300">Match {tech.score}/100</span>}
         </div>
         <Stars value={tech.avg_rating} count={tech.review_count} />
         <p className="text-sm text-slate-600 dark:text-slate-300">

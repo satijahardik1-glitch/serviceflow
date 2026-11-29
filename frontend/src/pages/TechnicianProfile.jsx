@@ -57,7 +57,7 @@ export default function TechnicianProfile() {
             <ul className="divide-y divide-slate-100 dark:divide-slate-800">
               {tech.reviews.map((r) => (
                 <li key={r.id} className="py-3">
-                  <div className="flex items-center justify-between"><Stars value={r.rating} /><span className="text-xs text-slate-400 dark:text-slate-500">{fmtDateTime(r.created_at)}</span></div>
+                  <div className="flex items-center justify-between"><Stars value={r.rating} /><span className="text-xs text-slate-400">{fmtDateTime(r.created_at)}</span></div>
                   {r.comment && <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">{r.comment}</p>}
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">— {r.customer_name}</p>
                 </li>

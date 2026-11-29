@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:serviceflow-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+app:
+  environment: test
+  secret-key: test-secret-key-test-secret-key-1234567890
+  encryption-key: ""
+  seed-demo-data: true
+  rate-limit-enabled: true
+logging:
+  level:
+    root: WARN

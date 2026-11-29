@@ -35,7 +35,7 @@ export default function Technicians() {
         </Field>
         <Field label="City"><input className={inputCls} placeholder="e.g. Jalandhar" value={filters.city} onChange={(e) => setFilters({ ...filters, city: e.target.value })} /></Field>
         <label className="flex items-end gap-2 pb-2 text-sm">
-          <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" checked={filters.available_only} onChange={(e) => setFilters({ ...filters, available_only: e.target.checked })} /> Available now only
+          <input type="checkbox" checked={filters.available_only} onChange={(e) => setFilters({ ...filters, available_only: e.target.checked })} /> Available now only
         </label>
       </div>
       <ErrorBox message={error} />

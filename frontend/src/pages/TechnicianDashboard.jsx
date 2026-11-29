@@ -5,9 +5,9 @@ import Tabs from "../components/Tabs.jsx";
 import { Card, Empty, ErrorBox, Field, Spinner, Stars, StatusBadge, SuccessBox, btnPrimary, btnSecondary, inputCls } from "../components/ui.jsx";
 
 const BANNERS = {
-  pending: ["bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300", "Your profile is awaiting admin verification. Submit your ID details below - you'll appear in search once verified."],
-  verified: ["bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300", "You're verified. Customers can now find and book you."],
-  rejected: ["bg-rose-50 dark:bg-rose-500/10 border-rose-200 dark:border-rose-500/30 text-rose-800 dark:text-rose-300", "Your verification was rejected. Update your ID details to resubmit for review."],
+  pending: ["bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200", "Your profile is awaiting admin verification. Submit your ID details below - you'll appear in search once verified."],
+  verified: ["bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300", "You're verified. Customers can now find and book you."],
+  rejected: ["bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300", "Your verification was rejected. Update your ID details to resubmit for review."],
 };
 
 export default function TechnicianDashboard() {
@@ -89,12 +89,12 @@ export default function TechnicianDashboard() {
               <div className="flex flex-wrap gap-2">
                 {categories.map((c) => (
                   <button type="button" key={c.id} onClick={() => toggleCat(c.id)}
-                    className={`rounded-full border px-3 py-1 text-sm ${form.category_ids.includes(c.id) ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300" : "border-slate-300 dark:border-slate-600"}`}>{c.icon} {c.name}</button>
+                    className={`rounded-full border px-3 py-1 text-sm ${form.category_ids.includes(c.id) ? "border-indigo-600 dark:border-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300" : "border-slate-300 dark:border-slate-600"}`}>{c.icon} {c.name}</button>
                 ))}
               </div>
             </Field>
             <Field label="Bio"><textarea rows={3} className={inputCls} value={form.bio} onChange={set("bio")} /></Field>
-            <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4">
+            <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-4">
               <h3 className="mb-3 font-semibold">Identity verification</h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="ID type">

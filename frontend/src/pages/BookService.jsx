@@ -61,7 +61,7 @@ export default function BookService() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {categories.map((c) => (
             <button key={c.id} onClick={() => setCatId(c.id)}
-              className={`rounded-xl border p-4 text-center transition ${catId === c.id ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-500/10" : "border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500"}`}>
+              className={`rounded-xl border p-4 text-center transition ${catId === c.id ? "border-indigo-600 dark:border-indigo-400 bg-indigo-50 dark:bg-indigo-950/50" : "border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500"}`}>
               <div className="text-2xl">{c.icon}</div>
               <div className="mt-1 text-sm font-semibold">{c.name}</div>
             </button>
@@ -76,7 +76,7 @@ export default function BookService() {
             <div className="flex flex-wrap gap-2">
               {symptomOptions.map((s) => (
                 <button type="button" key={s} onClick={() => toggle(s)}
-                  className={`rounded-full border px-3 py-1 text-sm ${symptoms.includes(s) ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300" : "border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500"}`}>{s}</button>
+                  className={`rounded-full border px-3 py-1 text-sm ${symptoms.includes(s) ? "border-indigo-600 dark:border-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300" : "border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500"}`}>{s}</button>
               ))}
             </div>
             <Field label="Tell us more (optional if you selected a symptom)">
@@ -88,11 +88,11 @@ export default function BookService() {
       )}
 
       {estimate && (
-        <Card className="!border-indigo-200 !bg-indigo-50/40 dark:!border-indigo-500/30 dark:!bg-indigo-500/10">
+        <Card className="border-indigo-200 dark:border-indigo-800 bg-indigo-50/40 dark:bg-indigo-950/30">
           <h2 className="mb-3 font-bold">Your estimate · {estimate.category_name}</h2>
           <p className="text-lg font-semibold">{estimate.diagnosis}</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-lg bg-white dark:bg-slate-900 p-3 shadow-sm"><span className="block text-xs text-slate-500 dark:text-slate-400">Price range</span><b>{money(estimate.min_price)} – {money(estimate.max_price)}</b></div>
+            <div className="rounded-lg bg-white dark:bg-slate-900 p-3"><span className="block text-xs text-slate-500 dark:text-slate-400">Price range</span><b>{money(estimate.min_price)} – {money(estimate.max_price)}</b></div>
             <div className="rounded-lg bg-white dark:bg-slate-900 p-3"><span className="block text-xs text-slate-500 dark:text-slate-400">Estimated time</span><b>{fmtMinutes(estimate.estimated_minutes)}</b></div>
             <div className="rounded-lg bg-white dark:bg-slate-900 p-3"><span className="block text-xs text-slate-500 dark:text-slate-400">Confidence</span><b>{Math.round(estimate.confidence * 100)}%</b></div>
           </div>

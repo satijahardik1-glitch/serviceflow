@@ -1,5 +1,10 @@
 # ServiceFlow – Trusted Technician Marketplace
 
+> **Two interchangeable backends** - same REST API, same database schema, same frontend:
+> * `backend-java/` - **Spring Boot 3 / Java 21** (JPA + Flyway, Spring Security + JWT). See [`backend-java/README.md`](backend-java/README.md).
+> * `backend/` - the original FastAPI (Python) implementation. The live Vercel deployment currently uses this one,
+>   because Vercel cannot run a Java server. Deploy the Java backend with `Dockerfile.java` (Render, Railway, Fly.io, a VPS).
+
 Home-services booking platform connecting customers with verified local technicians
 (electricians, plumbers, AC repair, carpenters).
 
@@ -11,13 +16,6 @@ Home-services booking platform connecting customers with verified local technici
 ./run.sh        # builds the frontend, migrates + seeds a SQLite DB, serves everything at http://localhost:8000
 ```
 Windows PowerShell steps are in "Manual local setup" below. Demo logins are in "Demo accounts".
-
-## UI features
-
-- **Dark mode** – toggle (🌙/☀️) in the navbar. Follows the OS setting by default, remembers the user's choice in `localStorage`, and is applied before first paint (no white flash). Implemented with Tailwind `darkMode: "class"`, a `ThemeContext`, and `dark:` variants on every component.
-- **Responsive navbar** with a mobile menu, per-page browser-tab titles, scroll-to-top on navigation.
-- **Error boundary** so an unexpected UI crash shows a friendly page instead of a blank screen.
-- **Accessibility** – visible keyboard focus rings, `aria` labels on the theme switch/menu/star ratings, reduced-motion support.
 
 ## Production deployment
 
